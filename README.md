@@ -86,7 +86,7 @@ miko/
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (>= 22, LTS)
+- [Node.js](https://nodejs.org/) 26
 - [Bun](https://bun.sh/) (package manager + dev runtime)
 - A [TMDB](https://www.themoviedb.org/settings/api) account (for an API token)
 - A [Firebase](https://console.firebase.google.com/) project (Auth + Firestore)
