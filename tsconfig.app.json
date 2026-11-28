@@ -20,7 +20,6 @@
         "strict": true,
 
         /* Paths */
-        "baseUrl": ".",
         "paths": {
             "~/*": ["./src/*"],
             "~api/*": ["./server/*"]

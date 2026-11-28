@@ -1,6 +1,0 @@
-onlyBuiltDependencies:
-  - '@firebase/util'
-  - esbuild
-  - lefthook
-  - protobufjs
-verifyDepsBeforeRun: false

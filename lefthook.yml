@@ -2,6 +2,6 @@ pre-push:
   parallel: true
   commands:
     lint:
-      run: pnpm lint:check
+      run: bun run lint:check
     typecheck:
-      run: pnpm typecheck
+      run: bun run typecheck

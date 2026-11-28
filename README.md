@@ -29,24 +29,24 @@ Built with **React 19**, **TanStack Router & Query**, **Hono**, **Firebase**, an
 
 ## Tech Stack
 
-| Layer           | Technology                                                        |
-| --------------- | ----------------------------------------------------------------- |
-| UI Framework    | React 19 + React Compiler                                         |
-| Routing         | TanStack Router (file-based, auto code-splitting)                 |
-| Data Fetching   | TanStack Query                                                    |
-| Styling         | Tailwind CSS v4 + tailwind-variants + tailwind-merge              |
-| UI Primitives   | @base-ui/react                                                    |
-| Icons           | @iconify/react                                                    |
-| Build           | Vite 7 + vite-plugin-vercel                                       |
-| Server          | Hono + @hono/standard-validator                                   |
-| Validation      | arktype                                                           |
-| Backend         | firebase-admin (Authentication + Firestore)                       |
-| Media Data      | The Movie Database (TMDB) API                                     |
-| HTTP Client     | ofetch                                                            |
-| Language        | TypeScript 5.9                                                    |
-| Lint/Format     | Biome                                                             |
-| Git Hooks       | Lefthook                                                          |
-| Package Manager | pnpm (+ Bun for dev runtime/server)                              |
+| Layer           | Technology                                           |
+| --------------- | ---------------------------------------------------- |
+| UI Framework    | React 19 + React Compiler                            |
+| Routing         | TanStack Router (file-based, auto code-splitting)    |
+| Data Fetching   | TanStack Query                                       |
+| Styling         | Tailwind CSS v4 + tailwind-variants + tailwind-merge |
+| UI Primitives   | @base-ui/react                                       |
+| Icons           | @iconify/react                                       |
+| Build           | Vite 8 + vite-plugin-vercel                          |
+| Server          | Hono + @hono/standard-validator                      |
+| Validation      | arktype                                              |
+| Backend         | firebase-admin (Authentication + Firestore)          |
+| Media Data      | The Movie Database (TMDB) API                        |
+| HTTP Client     | ofetch                                               |
+| Language        | TypeScript 7                                         |
+| Lint/Format     | Biome                                                |
+| Git Hooks       | Lefthook                                             |
+| Package Manager | Bun                                                  |
 
 ---
 
@@ -86,9 +86,8 @@ miko/
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) (LTS)
-- [pnpm](https://pnpm.io/)
-- [Bun](https://bun.sh/) (used as the dev runtime for the API)
+- [Node.js](https://nodejs.org/) (>= 22, LTS)
+- [Bun](https://bun.sh/) (package manager + dev runtime)
 - A [TMDB](https://www.themoviedb.org/settings/api) account (for an API token)
 - A [Firebase](https://console.firebase.google.com/) project (Auth + Firestore)
 
@@ -110,7 +109,7 @@ These are validated at startup via an arktype schema in
 ### Installation
 
 ```bash
-pnpm install
+bun install
 ```
 
 ### Development
@@ -118,7 +117,7 @@ pnpm install
 Runs the Vite dev server (port 5000) and the Hono API (port 3000) concurrently:
 
 ```bash
-pnpm dev
+bun dev
 ```
 
 The Vite dev server proxies `/api` requests to `http://localhost:3000`.
@@ -136,14 +135,14 @@ The Vite dev server proxies `/api` requests to `http://localhost:3000`.
 
 ## Scripts
 
-| Script        | Description                                                        |
-| ------------- | ----------------------------------------------------------------- |
-| `pnpm dev`    | Start Vite + API concurrently (Bun)                               |
-| `pnpm build`  | Type-check and build for production (runs `prebuild` for the API) |
-| `pnpm preview`| Preview the production build                                      |
-| `pnpm lint`   | Run Biome check and auto-fix                                      |
-| `pnpm lint:check` | Run Biome check (no writes) — used in pre-push hook           |
-| `pnpm typecheck` | Run `tsc` with no emit — used in pre-push hook                 |
+| Script            | Description                                                       |
+| ----------------- | ----------------------------------------------------------------- |
+| `bun dev`         | Start Vite + API concurrently                                     |
+| `bun build`       | Build for production (runs `prebuild` for the API)                |
+| `bun preview`     | Preview the production build                                      |
+| `bun lint`        | Run Biome check and auto-fix                                      |
+| `bun lint:check`  | Run Biome check (no writes) — used in pre-push hook               |
+| `bun typecheck`   | Run `tsc` with no emit — used in pre-push hook                    |
 
 > Lefthook's `pre-push` hook runs `lint:check` and `typecheck` in parallel.
 
