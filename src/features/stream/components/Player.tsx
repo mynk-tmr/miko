@@ -20,8 +20,8 @@ export function Player({ mediaType, tmdbId, season, episode }: PlayerProps) {
 
     const src =
         mediaType === "movie"
-            ? `https://vidsrc-embed.ru/embed/movie?tmdb=${tmdbId}`
-            : `https://vidsrc-embed.ru/embed/tv?tmdb=${tmdbId}&season=${season}&episode=${episode}`;
+            ? `https://vidsrc.mov/embed/movie/${tmdbId}`
+            : `https://vidsrc.mov/embed/tv/${tmdbId}/${season}/${episode}`;
 
     return (
         <div className={root()}>
